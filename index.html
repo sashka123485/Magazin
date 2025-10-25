@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpokkyWorld - Твой игровой мир!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff4757;
+            --secondary: #ff6b81;
+            --accent: #ff9f1a;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f5f6fa;
+            --gray: #2d3436;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--light);
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        /* SpokkyWorld Banner */
+        .spokkyworld-banner {
+            background: var(--darker);
+            padding: 1.5rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--gray);
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 0 5rem;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #b2bec3;
+        }
+
+        .btn-hero {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .btn-hero:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.6);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            }
+            50% {
+                box-shadow: 0 5px 25px rgba(255, 71, 87, 0.8);
+            }
+            100% {
+                box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: var(--darker);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #b2bec3;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--gray);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #b2bec3;
+        }
+
+        /* Clickbait Offers */
+        .clickbait-offers {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .offer-card {
+            background: var(--gray);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card:hover {
+            border-color: var(--primary);
+            transform: scale(1.03);
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .offer-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .offer-card p {
+            color: #b2bec3;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-offer {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .btn-offer:hover {
+            background: var(--secondary);
+        }
+
+        /* Privileges Section */
+        .privileges {
+            padding: 5rem 0;
+            background-color: var(--dark);
+            text-align: center;
+        }
+
+        .privileges-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .privileges h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .privileges p {
+            color: #b2bec3;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .privilege-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .privilege-card {
+            background: var(--gray);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .privilege-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .privilege-card:hover {
+            border-color: var(--primary);
+        }
+
+        .privilege-badge {
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .privilege-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .privilege-price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .privilege-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .privilege-features li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .privilege-features li i {
+            color: var(--accent);
+        }
+
+        .btn-privilege {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-privilege:hover {
+            background: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--darker);
+            padding: 3rem 0 1.5rem;
+            border-top: 1px solid var(--gray);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #b2bec3;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray);
+            color: #b2bec3;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .header-container {
+                padding: 1rem;
+            }
+
+            .privilege-card.featured {
+                transform: scale(1);
+            }
+
+            .spokkyworld-banner {
+                font-size: 1.8rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-ghost"></i>
+                <span>SpokkyWorld</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- SpokkyWorld Banner -->
+    <div class="spokkyworld-banner">
+        spokkyworld
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>SpokkyWorld - Твой игровой мир!</h1>
+            <p>Присоединяйся к тысячам игроков и открой для себя уникальные возможности! <strong>Только сегодня - эксклюзивный бонус для новых игроков!</strong></p>
+            <a href="" class="btn btn-hero" target="_blank">
+                <i class="fas fa-bolt"></i>
+                 Айпи нету!
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Почему ВСЕ выбирают SpokkyWorld?</h2>
+                <p>Уникальные возможности, которые ты не найдешь больше нигде!</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>100% Защита</h3>
+                    <p>Твой аккаунт в полной безопасности! Мы используем передовые технологии защиты.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Максимальная скорость</h3>
+                    <p>Играй без лагов и задержек! Наши сервера - самые мощные в СНГ.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Эксклюзивный контент</h3>
+                    <p>Только у нас - уникальные моды, плагины и ивенты, которых нет больше нигде!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clickbait Offers -->
+    <section class="clickbait-offers">
+        <div class="container">
+            <div class="section-title">
+                <h2>🔥 ГОРЯЧИЕ ПРЕДЛОЖЕНИЯ 🔥</h2>
+                <p>Успей забрать, пока не поздно! Эти предложения доступны ограниченное время!</p>
+            </div>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <div class="offer-badge">ХИТ</div>
+                    <h3>Бесплатный набор новичка</h3>
+                    <p>Получи эксклюзивные предметы сразу после регистрации! Только для первых 100 игроков сегодня!</p>
+                    <a href="https://spokkyworld.trademc.org/" class="btn-offer" target="_blank">ЗАБРАТЬ ПОДАРОК</a>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-badge">НОВИНКА</div>
+                    <h3>2x опыт на неделю</h3>
+                    <p>Ускорь свою прокачку в 2 раза! Активируй промокод "SPOKKY2X" прямо сейчас!</p>
+                    <a href="https://spokkyworld.trademc.org/" class="btn-offer" target="_blank">АКТИВИРОВАТЬ</a>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-badge">СКИДКА</div>
+                    <h3>Скидка 30% на первый донат</h3>
+                    <p>Специальное предложение для новых игроков! Успей воспользоваться!</p>
+                    <a href="https://spokkyworld.trademc.org/" class="btn-offer" target="_blank">ПОЛУЧИТЬ СКИДКУ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privileges Section -->
+    <section class="privileges">
+        <div class="container privileges-content">
+            <h2>ПРИВИЛЕГИИ НА СЕРВЕРАХ</h2>
+            <p>Стань особенным! Получи эксклюзивные возможности и поддержки развитие проекта!</p>
+            
+            <div class="privilege-cards">
+                <div class="privilege-card">
+                    <div class="privilege-badge">ВЫГОДА</div>
+                    <h3>СТАНДАРТ</h3>
+                    <div class="privilege-price">19 ₽</div>
+                    <ul class="privilege-features">
+                        <li><i class="fas fa-check"></i> Префикс в чате</li>
+                        <li><i class="fas fa-check"></i> Доступ к /hat</li>
+                        <li><i class="fas fa-check"></i> Цветной ник</li>
+                        <li><i class="fas fa-times"></i> Личный варп</li>
+                        <li><i class="fas fa-times"></i> Доступ к /fly</li>
+                    </ul>
+                    <a href="https://spokkyworld.trademc.org/" class="btn btn-privilege" target="_blank">КУПИТЬ СЕЙЧАС</a>
+                </div>
+                
+                <div class="privilege-card featured">
+                    <div class="privilege-badge">ХИТ</div>
+                    <h3>ПРЕМИУМ</h3>
+                    <div class="privilege-price">99 ₽</div>
+                    <ul class="privilege-features">
+                        <li><i class="fas fa-check"></i> Все из Стандарт</li>
+                        <li><i class="fas fa-check"></i> Личный варп</li>
+                        <li><i class="fas fa-check"></i> Доступ к /fly</li>
+                        <li><i class="fas fa-check"></i> Доп. наборы китов</li>
+                        <li><i class="fas fa-check"></i>  доступ к тп на корды</li>
+                    </ul>
+                    <a href="https://spokkyworld.trademc.org/" class="btn btn-privilege" target="_blank">окак!</a>
+                </div>
+                
+                <div class="privilege-card">
+                    <div class="privilege-badge">VIP</div>
+                    <h3>УЛЬТИМАТУМ</h3>
+                    <div class="privilege-price">199 ₽</div>
+                    <ul class="privilege-features">
+                        <li><i class="fas fa-check"></i> АДмин</li>
+                        <li><i class="fas fa-check"></i> Эксклюзивный префикс</li>
+                        <li><i class="fas fa-check"></i> Доступ к спец чату</li>
+                        <li><i class="fas fa-check"></i> Возможность бана игроков</li>
+                        <li><i class="fas fa-check"></i> Личный помощник</li>
+                    </ul>
+                    <a href="https://spokkyworld.trademc.org/" class="btn btn-privilege" target="_blank">СТАТЬ ЛЕГЕНДОЙ</a>
+                </div>
+            </div>
+            
+            <p style="color: var(--accent); font-weight: bold; margin-top: 2rem;">
+                ⚠️ ВНИМАНИЕ: Цены могут повыситься в любой момент! Успей купить по текущей стоимости!
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SpokkyWorld</h3>
+                    <p>Лучшее игровое сообщество с уникальными проектами и активными игроками.</p>
+                    <div class="social-links">
+                        <a href="https://vk.com/spokkyworld" target="_blank"><i class="fab fa-vk"></i></a>
+                        <a href="https://t.me/spokky_world" target="_blank"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Поддержка</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://vk.com/sw_tex" target="_blank">поддрежка вк</a></li>
+                        <li><a href="https://t.me/Alex21po" target="_blank">поддержка тг</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SpokkyWorld. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Простой скрипт для плавной прокрутки
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Добавление эффекта появления элементов при прокрутке
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .privilege-card, .offer-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Таймер для создания ощущения срочности
+        function updateTimer() {
+            const now = new Date();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59, 999);
+            
+            const diff = endOfDay - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
